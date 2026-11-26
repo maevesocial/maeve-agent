@@ -222,7 +222,7 @@ maeve media:upload ./image.png --workspace <workspaceId>
 Supported upload extensions and sizes, which also apply to MCP `media.upload`, `media.upload_batch` and `media.import`:
 
 - Images: `.jpg`, `.jpeg`, `.png`, `.gif`, `.webp`, `.avif`, max 50 MB.
-- Videos: `.mp4`, `.mov`, max 512 MB.
+- Videos: `.mp4`, `.mov`, max 2 GB. `media.import` downloads by URL and takes videos up to 512 MB. Some platforms take less: Threads and TikTok 1 GB, Instagram Stories 100 MB, Facebook and LinkedIn 512 MB. Publishing refuses a larger video for that platform.
 - Documents: `.pdf`, `.ppt`, `.pptx`, `.doc`, `.docx`, max 100 MB (LinkedIn document posts).
 
 Update media:
