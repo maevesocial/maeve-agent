@@ -7,7 +7,7 @@ Curated from the `maeve-cli` 0.19.0 command surface. Use root `maeve --help` to 
 - Discovery
 - Safe reads
 - Task board
-- Workbench
+- Planning
 - Draft and low-risk mutations
 - Scheduling and publishing
 - Destructive or broad actions
@@ -151,9 +151,9 @@ maeve tasks:checklist:delete --workspace <workspaceId> --id <taskId> --item <ite
 - Update payloads carry only changed fields. Assignee and label arrays are full replacement sets. `dueAt` is a `YYYY-MM-DD` date.
 - Link a task to content with `postId` on create or update; `tasks:linkable-posts` finds content that can be linked.
 
-## Workbench
+## Planning
 
-Workbench pages and content tables, such as a monthly plan:
+Planning pages and content tables, such as a monthly plan:
 
 ```bash
 maeve workbench:pages:list --workspace <workspaceId> --type content_table
@@ -165,7 +165,7 @@ maeve workbench:rows:set-cells --workspace <workspaceId> --page <pageId> --row <
 maeve workbench:rows:remove --workspace <workspaceId> --page <pageId> --row <placementId> --expected-version <version> --yes
 ```
 
-- Writes require Workbench manage access. `workbench:pages:create` always creates a content table; ask before creating one when no existing title fits.
+- Writes require Planning manage access. `workbench:pages:create` always creates a content table; ask before creating one when no existing title fits.
 - `workbench:rows:add --post` takes the root `postId` from `content:roots:list`, not the content ID from `content:create`. A post can be on a table once.
 - Row writes take the row `version` from the latest `workbench:rows:list`; on a 409, list again and resend with the new version.
 - `workbench:rows:set-cells` replaces the whole cell map keyed by column ID from `workbench:pages:get`.
@@ -387,7 +387,7 @@ maeve analytics:import-history:status --workspace <workspaceId> --integration <i
 Everything above describes `maeve-cli` 0.19.0. Upgrade an older install with `npm install -g maeve-cli@latest`, or run commands through `npx maeve-cli@latest`. Minimum versions:
 
 - 0.13.0: the CLI examples in [platform-content.md](platform-content.md).
-- 0.16.0: Workbench commands.
+- 0.16.0: Planning commands.
 - 0.17.0: competitor commands, and schedule times without an offset. 0.16.0 or older rejects a `scheduledAt` without an offset.
 - 0.18.0: a browser login lasts 90 days from its last use. 0.17.0 or older stops using a login on the date saved when it was made.
 - 0.19.0: `analytics:content-performance` and the `--post-type` and `--media-format` filters.

@@ -187,7 +187,7 @@ Do not put raw API keys in URLs, prompts, project files, screenshots, shared cha
 
 ## Coverage
 
-The hosted MCP connection supports workspace and integration discovery, content management, X Articles, scheduling and publishing, Media Room organization, analytics, task boards, workbench content tables, review requests, calendar workflows, strategy, and inbox auto-reply configuration.
+The hosted MCP connection supports workspace and integration discovery, content management, X Articles, scheduling and publishing, Media Room organization, analytics, task boards, Planning content tables, review requests, calendar workflows, strategy, and inbox auto-reply configuration.
 
 The CLI covers local file uploads and additional workflows such as live inbox messaging, approval decisions, client review actions outside MCP, grid planning, taxonomy, hashtags, and report generation. The public API is the final fallback when neither surface covers the workflow.
 

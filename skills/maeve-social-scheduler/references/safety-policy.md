@@ -63,7 +63,7 @@ This is the complete list of commands that need `--yes`. Append it only after co
 - Analytics: `analytics:report`, `analytics:import-history`.
 - Inbox: `inbox:read-all`, `inbox:resolve-all`, `inbox:reply`, `inbox:moderate`, `inbox:retry-message`, `inbox:delete-failed`, `inbox:tags:delete`.
 - Media: `media:bulk-delete`, `media:delete-permanent`, `media:bulk-delete-forever`.
-- Tasks, grid and Workbench: `tasks:delete`, `tasks:checklist:delete`, `grid:delete`, `grid:promote`, `workbench:rows:remove`.
+- Tasks, grid and Planning: `tasks:delete`, `tasks:checklist:delete`, `grid:delete`, `grid:promote`, `workbench:rows:remove`.
 
 ## Credential handling
 
