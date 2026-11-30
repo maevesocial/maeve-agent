@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Maeve no longer has Strategy bets or retros, so the skill drops the `strategy:bet*` and `strategy:retro*` commands, the bet and retro tools, and the bet confirmations. Strategy is Foundation, platforms and Goals.
 - Call the Workbench "Planning", its new name in the app. The `workbench:*` commands and `workbench.*` tools keep their names.
 - Meet the Claude plugin directory's policy: `AGENTS.md` is now `CONTRIBUTING.md`, `CLAUDE.md` and the Codex TOML example are gone, and the README and skill point to the maeve-cli documentation for API keys instead of naming the environment variable.
 - Document video covers on every platform: one cover per video (`contentMedia[0].cover`, an image or a frame), the `videoCover` capability that says where it applies, and the `publishWarnings` entry when a cover could not be applied.
