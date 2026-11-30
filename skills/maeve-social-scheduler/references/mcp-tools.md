@@ -76,7 +76,7 @@ These stable IDs are useful search targets. Details remains authoritative for th
 
 X Articles are long-form X posts with their own `articles.*` operations, not `content.create_draft`; their rules are in the X section of [platform-content.md](platform-content.md#x).
 
-Strategy operations use the `strategy.*` namespace. Search for the requested Foundation, platform, Goal, Bet, prediction, progress, or Retro workflow instead of loading the whole namespace.
+Strategy operations use the `strategy.*` namespace. Search for the requested Foundation, platform, Goal, or progress workflow instead of loading the whole namespace.
 
 ### Instagram competitor research
 

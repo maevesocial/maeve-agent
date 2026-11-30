@@ -95,13 +95,6 @@ maeve strategy:goals --workspace <workspaceId>
 maeve strategy:goals:metrics --workspace <workspaceId>
 maeve strategy:goal --workspace <workspaceId> --id <goalId>
 maeve strategy:goal:progress --workspace <workspaceId> --id <goalId>
-maeve strategy:bets --workspace <workspaceId>
-maeve strategy:bets:metrics --workspace <workspaceId>
-maeve strategy:bets:leaderboard --workspace <workspaceId>
-maeve strategy:bet --workspace <workspaceId> --id <betId>
-maeve strategy:retros --workspace <workspaceId>
-maeve strategy:retros:settings --workspace <workspaceId>
-maeve strategy:retro --workspace <workspaceId> --id <retroId>
 maeve boosts:list --workspace <workspaceId>
 maeve boosts:get --workspace <workspaceId> --id <boostId>
 maeve boosts:performance --workspace <workspaceId> --id <boostId>
@@ -218,11 +211,6 @@ maeve strategy:goal:update --workspace <workspaceId> --id <goalId> --json goal-u
 maeve strategy:goal:log-progress --workspace <workspaceId> --id <goalId> --json goal-progress.json
 maeve strategy:goal:complete --workspace <workspaceId> --id <goalId>
 maeve strategy:goal:reopen --workspace <workspaceId> --id <goalId>
-maeve strategy:bet:estimate --workspace <workspaceId> --json bet.json
-maeve strategy:bet:create --workspace <workspaceId> --json bet.json
-maeve strategy:bet:update --workspace <workspaceId> --id <betId> --json bet-update.json
-maeve strategy:bet:predict --workspace <workspaceId> --id <betId> --json bet-prediction.json
-maeve strategy:bet:unpredict --workspace <workspaceId> --id <betId>
 maeve hashtags:create --workspace <workspaceId> --json hashtags.json
 maeve hashtags:update --workspace <workspaceId> --id <hashtagGroupId> --json hashtags.json
 maeve inbox:note --workspace <workspaceId> --thread <threadId> --json inbox-note.json
@@ -297,8 +285,6 @@ maeve campaigns:phases:delete --workspace <workspaceId> --id <campaignId> --phas
 maeve calendar:notes:delete --workspace <workspaceId> --id <noteId> --yes
 maeve calendar:snapshots:revoke --workspace <workspaceId> --id <snapshotId> --yes
 maeve strategy:goal:delete --workspace <workspaceId> --id <goalId> --yes
-maeve strategy:bet:delete --workspace <workspaceId> --id <betId> --yes
-maeve strategy:bet:resolve --workspace <workspaceId> --id <betId> --json bet-resolution.json --yes
 maeve inbox:read-all --workspace <workspaceId> --json inbox-read-all.json --yes
 maeve inbox:resolve-all --workspace <workspaceId> --json inbox-resolve-all.json --yes
 maeve inbox:reply --workspace <workspaceId> --thread <threadId> --json inbox-reply.json --yes

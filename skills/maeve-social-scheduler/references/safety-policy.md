@@ -44,7 +44,7 @@ Ensure the user has authorized the action and target before:
 - `media:delete`, `media:delete-permanent`, `media:bulk-delete`, `media:bulk-delete-forever`, `media:bulk-move`, `media:bulk-label`, `media:bulk-unlabel`.
 - `media:folders:delete`, `media:labels:delete`, `media:label-groups:delete`, `hashtags:delete`.
 - `integrations:pinterest:create-board`, `campaigns:delete`, `campaigns:phases:delete`, `calendar:notes:delete`, and public Calendar snapshot creation, regeneration or revocation (`calendar:snapshots:create`, `:regenerate`, `:revoke`).
-- `strategy:platform:start-version`, `strategy:platform:remove`, `strategy:goal:delete`, `strategy:bet:delete`, and `strategy:bet:resolve`.
+- `strategy:platform:start-version`, `strategy:platform:remove`, and `strategy:goal:delete`.
 - `grid:delete`, `grid:promote`, `grid:reorder`, `grid:remove-cover`.
 - `analytics:report`, `analytics:import-history`.
 
@@ -59,7 +59,7 @@ This is the complete list of commands that need `--yes`. Append it only after co
 - Reviews: `reviews:create` when the file sets `sendNow`, `reviews:submit` when an item's action is `submit` or `publish_now`, `reviews:send`, `reviews:remind`, `reviews:cancel`, `reviews:items:remove`, `reviews:items:comment`, `reviews:items:decision`, `reviews:items:decisions`, `reviews:items:override`, `reviews:items:revoke`.
 - Paid ads platform deletion, such as `ads:linkedin:entities:delete`, `ads:meta:entities:delete`, `ads:meta:publications:cleanup`, `ads:meta:boosts:cleanup` and `ads:tiktok:entities:delete`.
 - Paid ads changes that start delivery: `ads:campaigns:status` with `ENABLE`, `ads:meta:boosts:activate`, `ads:meta:boosts:resume`, `ads:tiktok:publications:activate`, `ads:linkedin:entities:update` with `confirmActivation: true`, `ads:google:campaigns:change` when it activates or enables a campaign outside a preview, and `ads:meta:ads:create` with `initialStatus` `ACTIVE`.
-- Planning: `campaigns:phases:delete`, `integrations:pinterest:create-board`, `calendar:notes:delete`, `calendar:snapshots:revoke`, `strategy:goal:delete`, `strategy:bet:delete`, `strategy:bet:resolve`.
+- Planning: `campaigns:phases:delete`, `integrations:pinterest:create-board`, `calendar:notes:delete`, `calendar:snapshots:revoke`, `strategy:goal:delete`.
 - Analytics: `analytics:report`, `analytics:import-history`.
 - Inbox: `inbox:read-all`, `inbox:resolve-all`, `inbox:reply`, `inbox:moderate`, `inbox:retry-message`, `inbox:delete-failed`, `inbox:tags:delete`.
 - Media: `media:bulk-delete`, `media:delete-permanent`, `media:bulk-delete-forever`.
