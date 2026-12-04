@@ -25,7 +25,7 @@ For platform-specific models and clearing behavior, read [platform-content.md](p
 - Grid planner IDs must be UUIDv4 strings.
 - Scheduling times are ISO 8601. MCP and the CLI (`content:create`, `content:schedule` and `content:intended-time`) read a time without an offset, such as `2026-05-01T10:00:00`, in the workspace timezone that `workspace.list` returns. The public API rejects a time without an offset, so add one there, for example `2026-05-01T10:00:00+10:00` or `2026-05-01T00:00:00Z`.
 - Upload local media through Maeve first, then attach it with `contentMedia[].mediaId`.
-- `contentMedia` accepts up to 20 attachments for `instagram`, `linkedin` and `linkedin-page` and up to 10 for every other platform. Thread replies keep their own limit of 10 each. Apply the platform `maxMedia` from capabilities when it is lower.
+- `contentMedia` accepts up to 35 attachments for `tiktok`, up to 20 for `instagram`, `linkedin` and `linkedin-page`, and up to 10 for every other platform. Thread replies keep their own limit of 10 each. Apply the platform `maxMedia` from capabilities when it is lower.
 - Base content create/update targets one `integrationId` and one integration-scoped content row. Multi-platform composition should fan out to separate grouped rows.
 - For drafts, omit `intent` or include `intent: "draft"`.
 - `content:update` uses the create-content shape except `intent` and `scheduledAt`, and at least one field must be present. Use scheduling or revert-to-draft commands to change publication time.

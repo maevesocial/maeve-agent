@@ -149,18 +149,28 @@ maeve tasks:checklist:delete --workspace <workspaceId> --id <taskId> --item <ite
 Planning pages and content tables, such as a monthly plan:
 
 ```bash
-maeve workbench:pages:list --workspace <workspaceId> --type content_table
+maeve workbench:navigation:list --workspace <workspaceId> --limit 100
+maeve workbench:pages:list --workspace <workspaceId> --type document
 maeve workbench:pages:get --workspace <workspaceId> --page <pageId>
+maeve workbench:pages:create --workspace <workspaceId> --type document --title "Launch plan" --file plan.md
+maeve workbench:pages:update --workspace <workspaceId> --page <pageId> --expected-version <version> --title "Updated plan"
+maeve workbench:pages:write --workspace <workspaceId> --page <pageId> --expected-document-version <version> --file plan.md
+maeve workbench:pages:delete --workspace <workspaceId> --page <pageId> --expected-version <version> --yes
+maeve workbench:pages:restore --workspace <workspaceId> --page <pageId> --expected-version <version>
+maeve workbench:tables:update-config --workspace <workspaceId> --page <pageId> --expected-version <version> --json config.json
 maeve workbench:rows:list --workspace <workspaceId> --page <pageId> --limit 50
-maeve workbench:pages:create --workspace <workspaceId> --title "October"
 maeve workbench:rows:add --workspace <workspaceId> --page <pageId> --post <postId>
 maeve workbench:rows:set-cells --workspace <workspaceId> --page <pageId> --row <placementId> --expected-version <version> --json cells.json
+maeve workbench:rows:move --workspace <workspaceId> --page <pageId> --row <placementId> --destination-page <destPageId> --expected-version <version>
+maeve workbench:rows:reorder --workspace <workspaceId> --page <pageId> --json entries.json
 maeve workbench:rows:remove --workspace <workspaceId> --page <pageId> --row <placementId> --expected-version <version> --yes
+maeve workbench:posts:rows --workspace <workspaceId> --post <postId>
 ```
 
-- Writes require Planning manage access. `workbench:pages:create` always creates a content table; ask before creating one when no existing title fits.
+- Writes require Planning manage access. `workbench:pages:create` defaults to `content_table`; pass `--type document` (with optional `--markdown`, `--html`, or `--file`) to create a document page.
+- `workbench:pages:write` replaces a document body using `documentVersion` from `workbench:pages:get`. `workbench:pages:delete` requires `--yes` and moves the page to Trash; `workbench:pages:restore` restores it.
 - `workbench:rows:add --post` takes the root `postId` from `content:roots:list`, not the content ID from `content:create`. A post can be on a table once.
-- Row writes take the row `version` from the latest `workbench:rows:list`; on a 409, list again and resend with the new version.
+- Shared writes take the `version` (or `documentVersion`) from the latest read; on a 409, read again and resend with the new version.
 - `workbench:rows:set-cells` replaces the whole cell map keyed by column ID from `workbench:pages:get`.
 - `workbench:rows:remove` cannot be undone and keeps the post.
 
@@ -377,3 +387,4 @@ Everything above describes `maeve-cli` 0.19.0. Upgrade an older install with `np
 - 0.17.0: competitor commands, and schedule times without an offset. 0.16.0 or older rejects a `scheduledAt` without an offset.
 - 0.18.0: a browser login lasts 90 days from its last use. 0.17.0 or older stops using a login on the date saved when it was made.
 - 0.19.0: `analytics:content-performance` and the `--post-type` and `--media-format` filters.
+- 0.21.1: TikTok photo posts of up to 35 images. 0.21.0 or older refuses more than 20 attachments.

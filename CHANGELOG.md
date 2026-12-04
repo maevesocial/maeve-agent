@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- TikTok photo posts take up to 35 images, where content writes stopped at 10. `contentMedia` accepts 35 attachments for `tiktok`, 20 for `instagram`, `linkedin` and `linkedin-page`, and 10 for every other platform. The CLI needs `maeve-cli` 0.21.1 or later; older versions refuse more than 20.
+- Document Planning document pages: listing navigation, creating, writing, deleting and restoring pages, changing a table's configuration, and moving and reordering rows.
 - Maeve no longer has Strategy bets or retros, so the skill drops the `strategy:bet*` and `strategy:retro*` commands, the bet and retro tools, and the bet confirmations. Strategy is Foundation, platforms and Goals.
 - Call the Workbench "Planning", its new name in the app. The `workbench:*` commands and `workbench.*` tools keep their names.
 - Meet the Claude plugin directory's policy: `AGENTS.md` is now `CONTRIBUTING.md`, `CLAUDE.md` and the Codex TOML example are gone, and the README and skill point to the maeve-cli documentation for API keys instead of naming the environment variable.

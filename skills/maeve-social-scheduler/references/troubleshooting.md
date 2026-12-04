@@ -61,7 +61,7 @@ Common fixes:
 - Include at least one field for update payloads.
 - For create content, include `integrationId` and at least one useful draft field such as `captions.canonical`, `internalTitle`, `publishTitle`, or `contentMedia`.
 - Keep `captions.canonical` and caption overrides at or below 25000 characters.
-- Use `contentMedia` for content attachments: up to 20 for `instagram`, `linkedin` and `linkedin-page`, 10 for every other platform, and no more than the platform `maxMedia` from capabilities.
+- Use `contentMedia` for content attachments: up to 35 for `tiktok`, 20 for `instagram`, `linkedin` and `linkedin-page`, 10 for every other platform, and no more than the platform `maxMedia` from capabilities.
 - For approval/client-review comments, include `body` or `attachmentId`.
 - For inbox replies, include `content` or `attachment`.
 - For grid create, include `mediaIds` for `visual_only` or `linkedContentId` for `linked_post`.

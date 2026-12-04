@@ -82,7 +82,7 @@ Do not mutate content through an integration unless its status is `connected`.
 
 X also supports `article`, which only the article operations create (`articles.create`, `articles:create`, `POST /articles`), never content create.
 
-The table describes provider capabilities. Content input also caps `contentMedia` at 20 attachments for `instagram`, `linkedin` and `linkedin-page` and 10 for every other platform; apply whichever is lower. Read [platform-content.md](platform-content.md) for per-platform constraints and reverse states.
+The table describes provider capabilities. Content input also caps `contentMedia` at 35 attachments for `tiktok`, 20 for `instagram`, `linkedin` and `linkedin-page`, and 10 for every other platform; apply whichever is lower. Read [platform-content.md](platform-content.md) for per-platform constraints and reverse states.
 
 Unknown platforms fall back to common post types `post`, `reel`, `story`, and `thread`; media types `image`, `video`; max media 10; no required media/title; no thread support.
 
