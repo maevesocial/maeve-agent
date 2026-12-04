@@ -40,7 +40,7 @@ Ensure the user has authorized the action and target before:
 - MCP operation `inbox_automation.create_rule` with `enabled: true` requires `inbox_automation_enable:new:<integrationId>`. MCP operation `inbox_automation.update_rule` with `enabled: true` requires `inbox_automation_enable:<ruleId>`. Execute either through `maeve_write`. Neither action supports dangerous auto-confirm.
 - MCP operation `task.create_comment` through `maeve_write` when its content mentions workspace members.
 - `tasks:delete` and `tasks:checklist:delete`.
-- `workbench:rows:remove`.
+- `workbench:pages:delete`, `workbench:rows:remove`.
 - `media:delete`, `media:delete-permanent`, `media:bulk-delete`, `media:bulk-delete-forever`, `media:bulk-move`, `media:bulk-label`, `media:bulk-unlabel`.
 - `media:folders:delete`, `media:labels:delete`, `media:label-groups:delete`, `hashtags:delete`.
 - `integrations:pinterest:create-board`, `campaigns:delete`, `campaigns:phases:delete`, `calendar:notes:delete`, and public Calendar snapshot creation, regeneration or revocation (`calendar:snapshots:create`, `:regenerate`, `:revoke`).
@@ -63,7 +63,7 @@ This is the complete list of commands that need `--yes`. Append it only after co
 - Analytics: `analytics:report`, `analytics:import-history`.
 - Inbox: `inbox:read-all`, `inbox:resolve-all`, `inbox:reply`, `inbox:moderate`, `inbox:retry-message`, `inbox:delete-failed`, `inbox:tags:delete`.
 - Media: `media:bulk-delete`, `media:delete-permanent`, `media:bulk-delete-forever`.
-- Tasks, grid and Planning: `tasks:delete`, `tasks:checklist:delete`, `grid:delete`, `grid:promote`, `workbench:rows:remove`.
+- Tasks, grid and Planning: `tasks:delete`, `tasks:checklist:delete`, `grid:delete`, `grid:promote`, `workbench:pages:delete`, `workbench:rows:remove`.
 
 ## Credential handling
 
