@@ -1,6 +1,6 @@
 # Command reference
 
-Curated from the `maeve-cli` 0.19.0 command surface. Use root `maeve --help` to verify that a command exists; do not use subcommand help as an existence probe. Commands shown with `--yes` need it; [safety-policy.md](safety-policy.md#cli-enforced---yes) has the complete list.
+Curated from the `maeve-cli` 0.22.0 command surface. Use root `maeve --help` to verify that a command exists; do not use subcommand help as an existence probe. Commands shown with `--yes` need it; [safety-policy.md](safety-policy.md#cli-enforced---yes) has the complete list.
 
 ## Contents
 
@@ -10,6 +10,7 @@ Curated from the `maeve-cli` 0.19.0 command surface. Use root `maeve --help` to 
 - Planning
 - Draft and low-risk mutations
 - Scheduling and publishing
+- Auto DMs
 - Destructive or broad actions
 - Approvals and client reviews
 - Analytics, reports and history imports
@@ -264,6 +265,73 @@ maeve articles:send-to-x-drafts --workspace <workspaceId> --id <contentId> --yes
 
 `content:schedule`, `content:intended-time` and `content:create` read a time without an offset in the workspace timezone; the public API rejects a `scheduledAt` without one. Use `content:intended-time` only for a planned publish time that does not schedule the content.
 
+## Auto DMs
+
+An auto DM (an inbox automation rule) answers comments, DMs or story replies on one Instagram account or Facebook Page with public replies and DMs. These commands need the Standard plan and `maeve-cli` 0.22.0 or later. Rule bodies are in [content-payloads.md](content-payloads.md#auto-dms), and what each platform allows in [platform-content.md](platform-content.md#auto-dms).
+
+Reads:
+
+```bash
+maeve auto-dms:list --workspace <workspaceId>
+maeve auto-dms:get --workspace <workspaceId> --rule <ruleId>
+maeve auto-dms:accounts --workspace <workspaceId>
+maeve auto-dms:posts:scheduled --workspace <workspaceId> --integration <integrationId>
+maeve auto-dms:posts --workspace <workspaceId> --integration <integrationId> [--type reels] [--search "spring menu"] [--cursor <nextCursor>]
+maeve auto-dms:posts --workspace <workspaceId> --integration <integrationId> --ids <postId>,<postId>
+maeve auto-dms:posts:resolve --workspace <workspaceId> --integration <pageIntegrationId> --link <facebookPostLink>
+maeve auto-dms:members --workspace <workspaceId> --integration <integrationId>
+maeve auto-dms:activity --workspace <workspaceId> --rule <ruleId> [--status failed] [--limit 50] [--offset 0]
+maeve auto-dms:stats --workspace <workspaceId> [--period 7d] [--rules <ruleId>,<ruleId>]
+maeve auto-dms:skips --workspace <workspaceId> --rule <ruleId>
+maeve auto-dms:emails --workspace <workspaceId> [--integration <integrationId>] [--rule <ruleId>] [--limit 50] [--cursor <nextCursor>]
+maeve auto-dms:emails --workspace <workspaceId> --all --csv <file> [--force]
+```
+
+Changes that need no `--yes`. None of them starts sending: a rule is created off, an update leaves it on or off as it was, and the preview saves nothing.
+
+```bash
+maeve auto-dms:preview --workspace <workspaceId> --json auto-dm.json
+maeve auto-dms:preview --workspace <workspaceId> --rule <ruleId> --json auto-dm-update.json
+maeve auto-dms:create --workspace <workspaceId> --json auto-dm.json [--idempotency-key <key>]
+maeve auto-dms:update --workspace <workspaceId> --rule <ruleId> --json auto-dm-update.json
+maeve auto-dms:disable --workspace <workspaceId> --rule <ruleId>
+```
+
+Changes that start sending or delete, which need `--yes` once the person has agreed:
+
+```bash
+maeve auto-dms:enable --workspace <workspaceId> --rule <ruleId> --yes
+maeve auto-dms:create --workspace <workspaceId> --json auto-dm.json --enable --yes
+maeve auto-dms:delete --workspace <workspaceId> --rule <ruleId> --yes
+```
+
+To set up an auto DM on a post that is not out yet, work in this order:
+
+1. Schedule the post with `content:create` or `content:schedule`.
+2. Run `auto-dms:accounts` and read the account's `sendsLinkButtons` and `checksFollows`, so the rule asks only for what the account can send.
+3. Run `auto-dms:posts:scheduled --integration <integrationId>` and take the post's `contentId`.
+4. Write the rule with `postWaiting: "scheduled"` and that `contentId` as `scheduledContentId`, and run `auto-dms:preview`. Fix every issue it lists.
+5. Run `auto-dms:create` with `enabled` left out of the file. The rule is created off.
+6. Show the person the rule: the account, the words it answers, every message it sends as the preview gave them, and the post it waits for.
+7. Once they agree, run `auto-dms:enable --yes`, before the post publishes. Comments that arrive while the rule is off are never answered later.
+8. Afterwards, follow it with `auto-dms:activity` and `auto-dms:stats`.
+
+For a post that is already out, skip step 1, find the post with `auto-dms:posts` in step 3, and send its `platformPostId` in `postIds` with `postScope: "specific"` instead of `postWaiting`.
+
+- The reads of rules, activity, stats, skips, emails and accounts need inbox read access. `auto-dms:posts:scheduled`, `auto-dms:posts`, `auto-dms:posts:resolve` and `auto-dms:preview` need the access that changes a rule (Editor or higher) and the account itself, as the writes do. `auto-dms:members` needs that access too, though not the account, since it names members and their email addresses.
+- `auto-dms:accounts` gives each account's `mode`, read only here and changed in Maeve. When `sendsLinkButtons` is false, a DM's links go in its text and a reminder is kept but never sends. When `checksFollows` is false, a follow check is skipped and the person gets the link.
+- `auto-dms:posts` lists the posts a rule can watch, newest first, and `--ids` reads back the ones a rule's `postIds` name. `--search` reads only the captions of posts published through Maeve. When `metaUnavailable` is true, Meta did not answer and posts made outside Maeve may be missing, so ask again. `auto-dms:posts:resolve` finds a Facebook Page post by its link. These three read from Meta, so each takes 30 calls a minute.
+- `auto-dms:members` lists who a rule on the account can assign (`assignToUserId`), and `inbox:tags` the tags it can apply (`applyTagIds`).
+- `status` is `draft`, `off`, `paused`, `waiting` or `on`. A waiting rule whose `scheduledPost` is null or `unavailable` will never get its post: choose another.
+- `auto-dms:create` fills the parts of `flow` the file leaves out with their empty values. `auto-dms:update` keeps the fields its file leaves out, but a `flow` sent to it replaces the whole flow and is refused if a part is missing, so read the rule with `auto-dms:get` and send its whole flow back with the change. A file in the reply is sent as `{ "mediaId": "<id>" }` alone on either.
+- `auto-dms:create` refuses a file that sets `enabled: true` unless `--enable --yes` is passed. `auto-dms:update` refuses `enabled: true` and changes a rule that is on without asking; use `auto-dms:enable` to switch one on.
+- `auto-dms:disable` says on stderr that links the rule already sent stop opening, for good, even if it is switched on again; tell the person. `auto-dms:delete` deletes the rule and its activity; the emails it collected stay.
+- `auto-dms:create` sends an idempotency key it makes up unless `--idempotency-key` gives one. After a timeout, retry with the same `--idempotency-key` so only one rule is made.
+- `auto-dms:preview` returns `valid`, every `issue` a save would refuse, each message as the account sends it with its `length`, `limit` and `unit`, and `notes`, such as links going as text on this account or another rule answering the same words first. It reads Maeve's own records only: it does not call Meta, and it saves and sends nothing.
+- `auto-dms:activity` lists firings newest first, 50 a page unless `--limit` says otherwise (up to 100). Each firing that started a conversation has a `run`: its state, each step and the address the person sent (`capturedEmail`). The person (`participant`) and their Inbox thread are named only for someone who can reply on the account.
+- `auto-dms:stats` counts `sends`, `trackedDeliveries`, `visitedDeliveries` and `emails` over `--period` (`7d`, `30d` by default, or `all`), for every rule in the workspace when `--rules` is left out. `auto-dms:skips` says why a rule skipped messages over the last 7 days, by day and reason; it is best effort, so an empty answer does not prove nothing was skipped.
+- `auto-dms:emails` lists the collected email addresses, newest first, 50 a page unless `--limit` says otherwise (up to 100). They are personal data: see [safety-policy.md](safety-policy.md). For a full list, write a file with `--all --csv <file>` rather than printing pages; `--all` and `--force` work only with `--csv`. The CLI refuses to replace an existing file unless `--force` is passed, removes a file left part written, and prints only a summary with the row count.
+
 ## Destructive or broad actions
 
 Confirm before running any of these:
@@ -380,7 +448,7 @@ maeve analytics:import-history:status --workspace <workspaceId> --integration <i
 
 ## Older CLI versions
 
-Everything above describes `maeve-cli` 0.19.0. Upgrade an older install with `npm install -g maeve-cli@latest`, or run commands through `npx maeve-cli@latest`. Minimum versions:
+Everything above describes `maeve-cli` 0.22.0. Upgrade an older install with `npm install -g maeve-cli@latest`, or run commands through `npx maeve-cli@latest`. Minimum versions:
 
 - 0.13.0: the CLI examples in [platform-content.md](platform-content.md).
 - 0.16.0: Planning commands.
@@ -388,3 +456,4 @@ Everything above describes `maeve-cli` 0.19.0. Upgrade an older install with `np
 - 0.18.0: a browser login lasts 90 days from its last use. 0.17.0 or older stops using a login on the date saved when it was made.
 - 0.19.0: `analytics:content-performance` and the `--post-type` and `--media-format` filters.
 - 0.21.1: TikTok photo posts of up to 35 images. 0.21.0 or older refuses more than 20 attachments.
+- 0.22.0: the `auto-dms:*` commands. 0.21.1 or older has none.

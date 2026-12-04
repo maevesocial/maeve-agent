@@ -14,6 +14,7 @@ Curated from the `maeve-cli` payload schemas. The CLI validates payloads strictl
 - Media
 - Reviews
 - Inbox
+- Auto DMs
 - Grid planner
 - Analytics report
 
@@ -414,6 +415,60 @@ Read-all filter:
 ```
 
 Use `{}` only when the user explicitly wants all matching threads marked read.
+
+## Auto DMs
+
+An auto DM rule is the file for `auto-dms:create` and `auto-dms:preview`. MCP `inbox_automation.create_rule` takes the same fields beside `workspaceId`, and `inbox_automation.preview_rule` takes them as `rule`. Leave `enabled` out so the rule is created off. The smallest rule waits for a scheduled post, then answers each comment with the word "maeve" with a public reply and a DM with one link button:
+
+```json
+{
+  "integrationId": "00000000-0000-4000-8000-000000000001",
+  "name": "Reel link",
+  "triggers": ["comment_keyword"],
+  "keywords": ["maeve"],
+  "postWaiting": "scheduled",
+  "scheduledContentId": "00000000-0000-4000-8000-000000000002",
+  "flow": {
+    "publicReplies": ["Sent you a message."],
+    "reply": { "text": "Here's the link.", "buttons": [{ "label": "Open", "url": "https://maevesocial.com" }] }
+  }
+}
+```
+
+`scheduledContentId` is the `contentId` from `auto-dms:posts:scheduled` (MCP `list_scheduled_posts`) for that account, not the root post. Use `"postWaiting": "next"` without it for the account's next post or reel, or `"postScope": "specific"` with `postIds` for posts already out.
+
+With an opening DM, an email question and a reminder, on the account's next post:
+
+```json
+{
+  "integrationId": "00000000-0000-4000-8000-000000000001",
+  "name": "Spring guide",
+  "triggers": ["comment_keyword"],
+  "matchMode": "whole_word",
+  "keywords": ["guide"],
+  "postWaiting": "next",
+  "flow": {
+    "publicReplies": ["Check your DMs.", "Sent it your way."],
+    "opener": { "text": "Thanks for asking! Tap below and I'll send the guide.", "buttonLabel": "Send me the guide" },
+    "emailQuestion": {
+      "text": "What email should we send new guides to?",
+      "retryText": "That doesn't look like an email address. Could you send it again?"
+    },
+    "reply": {
+      "text": "Here's the spring guide.",
+      "buttons": [{ "label": "Open the guide", "url": "https://example.com/spring-guide" }]
+    },
+    "reminder": { "delayMinutes": 120, "text": "Just checking you got the guide." }
+  }
+}
+```
+
+- A new rule's `flow` needs only the parts it uses. The rest take their empty values: `version` 1, no public replies, no `opener`, `followCheck`, `emailQuestion`, `reply` or `reminder`, a reply with no buttons, and `includeLinksInText: true`, which also puts the links in the DM's text for Instagram on the web.
+- An update (`auto-dms:update`, MCP `update_rule`) keeps the fields it leaves out, but a `flow` sent to it replaces the whole flow, so it names `version`, `publicReplies`, `opener`, `followCheck`, `emailQuestion`, `reply` (with `text`, `buttons` and `includeLinksInText`) and `reminder`, with `[]` or `null` for a part the rule should not have. Read the rule first and send its flow back with the change.
+- The follow check, the email question and the reminder need the opening DM. The reminder also needs a link button and `trackLinkClicks`, which defaults to true, and sends only from an account whose `sendsLinkButtons` is true. It goes `delayMinutes` after the link DM, between 1 minute and 23 hours, when no link was opened.
+- A file sent with the link DM goes in `reply.attachment` as `{ "mediaId": "<id>" }` alone; Maeve fills in the rest from the Media Room. On a rule that starts on comments it needs the opening DM.
+- `disclosureEnabled` (the automated-reply line) defaults to false, `cooldownHours` to 24 and `dailyCap` to 200. `triggers`, `matchMode`, `excludedKeywords`, `applyTagIds` and `assignToUserId` are in the live schema.
+- With `auto-dms:preview --rule <ruleId>`, the file holds the changes as `auto-dms:update` takes them.
 
 ## Grid planner
 

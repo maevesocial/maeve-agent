@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Document auto DMs end to end. The CLI gains the `auto-dms:*` commands (needs `maeve-cli` 0.22.0 or later) and MCP the matching `inbox_automation.*` operations: create a rule off, have it wait for a scheduled post, preview it, switch it on, then read its activity, stats, skips and collected emails. Enable, delete and create with `--enable` need confirmation; collected emails are personal data, so pull them only when asked.
 - TikTok photo posts take up to 35 images, where content writes stopped at 10. `contentMedia` accepts 35 attachments for `tiktok`, 20 for `instagram`, `linkedin` and `linkedin-page`, and 10 for every other platform. The CLI needs `maeve-cli` 0.21.1 or later; older versions refuse more than 20.
 - Document Planning document pages: listing navigation, creating, writing, deleting and restoring pages, changing a table's configuration, and moving and reordering rows.
 - Maeve no longer has Strategy bets or retros, so the skill drops the `strategy:bet*` and `strategy:retro*` commands, the bet and retro tools, and the bet confirmations. Strategy is Foundation, platforms and Goals.

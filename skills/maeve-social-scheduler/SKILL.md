@@ -1,6 +1,6 @@
 ---
 name: maeve-social-scheduler
-description: Create, schedule and publish posts, manage media, read analytics and run paid ads in a Maeve Social workspace through the Maeve MCP, CLI or public API. Use for work inside a Maeve workspace, not for developing Maeve's own code.
+description: Create, schedule and publish posts, manage media, read analytics, run paid ads and set up auto DMs in a Maeve Social workspace through the Maeve MCP, CLI or public API. Use for work inside a Maeve workspace, not for developing Maeve's own code.
 ---
 
 # Maeve Social
@@ -37,8 +37,8 @@ Load only what the task needs:
 
 - [mcp-tools.md](references/mcp-tools.md): connection, catalog discovery, execution, upload, batches, paid ads and recovery.
 - [command-reference.md](references/command-reference.md): CLI commands by risk, their non-obvious rules and older CLI versions.
-- [content-payloads.md](references/content-payloads.md): JSON shapes, scheduling times and attachment limits.
+- [content-payloads.md](references/content-payloads.md): JSON shapes, scheduling times, attachment limits and auto DM rules.
 - [integration-capabilities.md](references/integration-capabilities.md): capability shape, integration statuses, platform matrix and dynamic options.
-- [platform-content.md](references/platform-content.md): platform inputs, clearing and publication evidence.
+- [platform-content.md](references/platform-content.md): platform inputs, clearing, publication evidence and auto DM limits.
 - [safety-policy.md](references/safety-policy.md): notifications, destructive actions, confirmation fields and the CLI `--yes` list.
 - [troubleshooting.md](references/troubleshooting.md): CLI and MCP authentication, validation, permission and provider errors.

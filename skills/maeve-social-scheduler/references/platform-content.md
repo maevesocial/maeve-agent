@@ -85,3 +85,14 @@ The web composer supports text, link posts, up to 20 ordered images, one video, 
 Use `captions.canonical` and an optional override keyed by `linkedin` or `linkedin-page`. Internal titles are planning fields. Use the matching platform crop key on each attachment; Page crops under the personal key are also supported. Alt text belongs to the media record. A video cover becomes the video's thumbnail. `settings.mentions` tags companies, schools and people in the caption; read its shape and rules from live `settings.fields` and `rules`. Scheduling uses Maeve's workspace timezone, not LinkedIn-native scheduling.
 
 Read content after publishing for a valid numeric share or ugcPost URN. Missing or fallback identities remain null. Use the existing deletion action to remove a post; the sent audit remains. When `allowedActions.canUpdatePublishedCaption` is true, the published-caption edit replaces the live text, up to 3,000 characters; media, polls, documents and link previews stay as published.
+
+## Auto DMs
+
+An auto DM answers on one Instagram account or Facebook Page; to move it to another account, delete it and create it again. Commands are in [command-reference.md](command-reference.md#auto-dms) and bodies in [content-payloads.md](content-payloads.md#auto-dms). Both platforms take comment and DM rules, a welcome for a first DM, the opening DM, the email question, the reminder, a file with the link DM, and waiting for the account's next post or a scheduled post.
+
+- Instagram only: `story_reply` triggers and the follow check. Facebook does not tell apps who follows a Page.
+- Facebook Pages only: `likeComment`, a link button's `webviewHeight`, and `reply.callButton`, which takes one of the 3 button places. Instagram refuses all three.
+- Limits: up to 5 public reply variations, 3 link buttons with labels of up to 20 characters, and a message with buttons of up to 640 characters. A plain DM takes up to 1,000 bytes on Instagram and 2,000 characters on a Facebook Page, and a public reply up to 2,200 and 8,000 characters. A file is a JPG or PNG of up to 8 MB or a PDF of up to 25 MB.
+- An account whose `sendsLinkButtons` is false, such as a Facebook Page whose connection does not receive button taps yet, sends its links in the DM's text and keeps a reminder without sending it. Read it from `auto-dms:accounts` or MCP `inbox_automation.list_accounts`.
+- The posts a rule can watch are posts and reels, never Stories. On a Facebook Page, a rule waiting for a scheduled post attaches only at a comment on that post, and `auto-dms:posts:resolve` finds a Page post the list does not show.
+- A firing keeps the messages it started with, so an edit changes only later firings.

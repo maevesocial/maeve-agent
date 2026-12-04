@@ -21,7 +21,8 @@ Use this policy before Maeve mutations. Authorization already given for the same
 - Upload local media through Maeve before attaching it to posts.
 - Never use `--yes` until the current task includes explicit confirmation for the exact action.
 - Never send inbox replies, moderation actions, approval notifications, client review emails, or bulk read-all without confirmation.
-- Never create or enable an inbox auto-reply rule without confirming the rule, account, audience, reply content, and expected external effect.
+- Create auto DMs (inbox auto-reply rules) off. Never switch one on without confirming the account, the words it answers, every message it sends (as `auto-dms:preview` or MCP `inbox_automation.preview_rule` gives them), the post it waits for, and that it answers people publicly and by DM. Enable it before the post it waits for publishes.
+- Collected email addresses (`auto-dms:emails`, MCP `inbox_automation.list_emails`, and `capturedEmail` in auto DM activity) are people's personal data. Read them only when the person asks, show no more than they asked for, and never put them in logs, tickets, commit messages, other tools or files they did not ask for. Write a full list with `auto-dms:emails --all --csv <file>` instead of printing it, and pass `--force` only when the person agreed to replace that file.
 - Never add a task comment containing member mentions without confirming the mentioned recipients and notification effect.
 - Never delete content, failed inbox messages, grid items, media, media folders or labels, or hashtag groups without confirmation.
 
@@ -37,7 +38,8 @@ Ensure the user has authorized the action and target before:
 - MCP operation `review.request` when it sends a client stage at once, and `review.withdraw` or `review.remove_content` through `maeve_write`.
 - Paid ads changes and creation: `ads:*` writes and the matching `ads.*` MCP operations. Creation still needs the user's approval on the Maeve review page, or their agreement in chat where the response offers `chatConfirmation`.
 - `inbox:reply`, `inbox:moderate`, `inbox:retry-message`, `inbox:delete-failed`, `inbox:read-all`, `inbox:resolve-all`, `inbox:tags:delete`.
-- MCP operation `inbox_automation.create_rule` with `enabled: true` requires `inbox_automation_enable:new:<integrationId>`. MCP operation `inbox_automation.update_rule` with `enabled: true` requires `inbox_automation_enable:<ruleId>`. Execute either through `maeve_write`. Neither action supports dangerous auto-confirm.
+- `auto-dms:enable`, `auto-dms:create --enable` and `auto-dms:delete`. Deleting removes the rule and its activity for good, and the emails it collected stay; say both in the confirmation. Switching a rule off (`auto-dms:disable`, or MCP `inbox_automation.update_rule` with `enabled: false`) needs no confirmation, but links the rule already sent stop opening for good, even if it is switched on again, so tell the person.
+- MCP operation `inbox_automation.create_rule` with `enabled: true` requires `inbox_automation_enable:new:<integrationId>`. MCP operation `inbox_automation.update_rule` with `enabled: true` requires `inbox_automation_enable:<ruleId>`. MCP operation `inbox_automation.delete_rule` requires `inbox_automation_delete:<ruleId>`. Execute each through `maeve_write`. None of the three supports dangerous auto-confirm.
 - MCP operation `task.create_comment` through `maeve_write` when its content mentions workspace members.
 - `tasks:delete` and `tasks:checklist:delete`.
 - `workbench:pages:delete`, `workbench:rows:remove`.
@@ -62,6 +64,7 @@ This is the complete list of commands that need `--yes`. Append it only after co
 - Planning: `campaigns:phases:delete`, `integrations:pinterest:create-board`, `calendar:notes:delete`, `calendar:snapshots:revoke`, `strategy:goal:delete`.
 - Analytics: `analytics:report`, `analytics:import-history`.
 - Inbox: `inbox:read-all`, `inbox:resolve-all`, `inbox:reply`, `inbox:moderate`, `inbox:retry-message`, `inbox:delete-failed`, `inbox:tags:delete`.
+- Auto DMs: `auto-dms:enable`, `auto-dms:delete`, and `auto-dms:create` with `--enable`. `auto-dms:create` creates the rule off without it, and refuses a file that sets `enabled: true`; `auto-dms:update` takes no `--yes` and refuses `enabled: true`.
 - Media: `media:bulk-delete`, `media:delete-permanent`, `media:bulk-delete-forever`.
 - Tasks, grid and Planning: `tasks:delete`, `tasks:checklist:delete`, `grid:delete`, `grid:promote`, `workbench:pages:delete`, `workbench:rows:remove`.
 
