@@ -250,4 +250,4 @@ Server deployment, repository publication and directory review are separate step
 
 ## License
 
-MIT
+The MIT licence covers the plugin, skill and connection files in this repository. Maeve runs the MCP server as a hosted service. Its implementation isn't included here or covered by this licence.
