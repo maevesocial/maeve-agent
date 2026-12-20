@@ -36,6 +36,8 @@ A post, carousel or Reel can carry a caption poll: `settings.pollOptions` takes 
 
 Trial reels require one video and `postType: "reel"`. Set `settings.trialReel` and `trialReelGraduationStrategy` (`manual` or `automatic`); share-to-feed is omitted while trial mode is enabled. Use `trialReel: false` to leave trial mode. Licensed Reel audio requires Facebook Login and a returned `audio_id` from `instagram-audio`. Inspect source audio with MCP operation `media.inspect_audio` through `maeve_write` or CLI `media:inspect-audio` before choosing `audio_volume` and `video_volume`; a null `hasAudio` is inconclusive.
 
+Set `settings.is_aigc: true` for AI-generated Instagram posts, carousels, Reels (including trial Reels) and Stories. This adds the AI info label. For notification publishing, add it in Instagram instead.
+
 ## Facebook
 
 Use top-level `postType` for feed, Reel or Story. Feed accepts up to ten images or one video, without mixing them. Feed link CTA buttons require `facebookLinkUrl` and a supported `facebookCtaType`; they do not apply to media posts, Reels or Stories. Story captions and first comments are not published. A video cover is set on Reels and feed videos; the Page's desktop timeline player may still show a frame Facebook picks. Follow live rules for vertical media, dimensions and duration. Discover locations only when the integration advertises that capability. Published-caption edits cover Facebook, LinkedIn and LinkedIn Page; check `allowedActions.canUpdatePublishedCaption` on the content first.
