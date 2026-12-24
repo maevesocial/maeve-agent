@@ -1,6 +1,6 @@
 # Command reference
 
-Curated from the `maeve-cli` 0.22.0 command surface. Use root `maeve --help` to verify that a command exists; do not use subcommand help as an existence probe. Commands shown with `--yes` need it; [safety-policy.md](safety-policy.md#cli-enforced---yes) has the complete list.
+Curated from the `maeve-cli` 0.23.0 command surface. Use root `maeve --help` to verify that a command exists; do not use subcommand help as an existence probe. Commands shown with `--yes` need it; [safety-policy.md](safety-policy.md#cli-enforced---yes) has the complete list.
 
 ## Contents
 
@@ -446,9 +446,40 @@ maeve analytics:import-history:status --workspace <workspaceId> --integration <i
 - `competitors:benchmark` takes `--days <7-1095>`.
 - Adding or removing a tracked account stays in the app. Do not suggest a CLI command for it.
 
+## Time slots, queue and evergreen posts
+
+Time slots are the weekly posting times of a workspace, or of one account. The queue gives an account's posts the next open ones. Evergreen posts go out again in slots nothing else uses. These commands need `maeve-cli` 0.23.0 or later.
+
+```bash
+maeve time-slots:get --workspace <id> [--integration <integrationId>]
+maeve time-slots:update --workspace <id> [--integration <integrationId>] --revision <revision> (--json week.json | --use-workspace-times)
+maeve queue:list --workspace <id> [--integration <integrationId>] [--after <nextAfter>] [--limit 20]
+maeve queue:preview --workspace <id> --ids <contentId>,<contentId> [--position next_open_slot|post_next|slot] [--at <time>]
+maeve queue:add --workspace <id> --ids <contentId>,<contentId> [--position next_open_slot|post_next|slot] [--at <time>] [--moved-count <number>]
+maeve queue:change --workspace <id> --id <contentId> --action move_to_top --expected-at <time>
+maeve queue:shuffle --workspace <id> --integration <integrationId> --yes
+maeve queue:pause --workspace <id> --integration <integrationId> --yes
+maeve queue:preview-resume --workspace <id> --integration <integrationId>
+maeve queue:resume --workspace <id> --integration <integrationId> [--json resume.json]
+maeve evergreen:list --workspace <id> [--integration <integrationId>] [--limit 50] [--offset 0]
+maeve evergreen:start --workspace <id> --ids <contentId> [--wait-days 30] (--times 6 | --until 2027-06-30)
+maeve evergreen:change --workspace <id> --id <itemId> [--on | --off] [--wait-days 45] [--times 6 | --until 2027-06-30]
+maeve evergreen:update-rules --workspace <id> --integration <integrationId> --wait-days 30 --daily-limit 1 (--skip-busy-days | --no-skip-busy-days)
+```
+
+`time-slots:update` replaces the whole week, so read it first and keep every time you want. `week.json` is an array such as `[{ "weekday": 1, "localTime": "09:00" }]`, where Monday is 1 and times are in the workspace timezone on the quarter hour. A stale `--revision` answers 409 `TIME_SLOTS_REVISION_CONFLICT`. Queued posts move to match the new week, and the save is refused when they do not all fit.
+
+`queue:add` takes drafts that already exist, one for each account, and adds all of them or none. Content for an account with no time slots waits until it has some. Pass the time and `movedCount` from `queue:preview` to have the add refused with 409 `QUEUE_CHANGED` when they are no longer right. Adding content that is already in the queue is refused, so a retry never adds it twice. Use `--json items.json` to give each draft its own position: `{ "items": [{ "contentId": "...", "position": "slot", "scheduledAt": "..." }] }`.
+
+`queue:change` needs `--expected-at`, the post's `scheduledAt` in `queue:list`, or `none` when it has no time. If the post has moved since, the API answers 409 `QUEUE_CHANGED`: list the queue again. To send a post at once, use `content:publish --yes`.
+
+`queue:pause` stops everything on the account, fixed-time posts included, and `queue:shuffle` cannot be undone, so both require `--yes`. `queue:resume` moves queued posts into the next open slots and sends nothing late. When posts missed a fixed time it stops and asks for a choice for each one. Pass `queuedCount` and `firstAt` from `queue:preview-resume`: `{ "queuedCount": 4, "firstAt": "...", "choices": [{ "contentId": "...", "action": "queue" }] }`. The actions are `queue`, `set_time` with `scheduledAt`, and `drafts`.
+
+Every evergreen post needs `--times`, which counts the first post, or `--until`. TikTok and X do not allow repeats.
+
 ## Older CLI versions
 
-Everything above describes `maeve-cli` 0.22.0. Upgrade an older install with `npm install -g maeve-cli@latest`, or run commands through `npx maeve-cli@latest`. Minimum versions:
+Everything above describes `maeve-cli` 0.23.0. Upgrade an older install with `npm install -g maeve-cli@latest`, or run commands through `npx maeve-cli@latest`. Minimum versions:
 
 - 0.13.0: the CLI examples in [platform-content.md](platform-content.md).
 - 0.16.0: Planning commands.
@@ -457,3 +488,4 @@ Everything above describes `maeve-cli` 0.22.0. Upgrade an older install with `np
 - 0.19.0: `analytics:content-performance` and the `--post-type` and `--media-format` filters.
 - 0.21.1: TikTok photo posts of up to 35 images. 0.21.0 or older refuses more than 20 attachments.
 - 0.22.0: the `auto-dms:*` commands. 0.21.1 or older has none.
+- 0.23.0: the `time-slots:*`, `queue:*` and `evergreen:*` commands, and up to 20 attachments on a Threads reply. 0.22.0 or older refuses more than 10.

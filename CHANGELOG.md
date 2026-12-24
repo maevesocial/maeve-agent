@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-- Threads posts and replies take up to 20 images or videos, where content writes stopped at 10. `maeve-cli` 0.22.0 and earlier still refuse more than 10 on a reply.
+- Threads posts and replies take up to 20 images or videos, where content writes stopped at 10. The CLI needs `maeve-cli` 0.23.0 or later; older versions refuse more than 10 on a reply.
+- Document time slots, the queue and evergreen posts: the `time-slots:*`, `queue:*` and `evergreen:*` commands (needs `maeve-cli` 0.23.0 or later). Pausing an account and shuffling its queue need confirmation.
 - Document Instagram's AI info label (`settings.is_aigc: true`) for AI-generated posts, carousels, Reels (including trial Reels) and Stories. For notification publishing, add it in Instagram instead.
 - Document auto DMs end to end. The CLI gains the `auto-dms:*` commands (needs `maeve-cli` 0.22.0 or later) and MCP the matching `inbox_automation.*` operations: create a rule off, have it wait for a scheduled post, preview it, switch it on, then read its activity, stats, skips and collected emails. Enable, delete and create with `--enable` need confirmation; collected emails are personal data, so pull them only when asked.
 - TikTok photo posts take up to 35 images, where content writes stopped at 10. `contentMedia` accepts 35 attachments for `tiktok`, 20 for `instagram`, `linkedin` and `linkedin-page`, and 10 for every other platform. The CLI needs `maeve-cli` 0.21.1 or later; older versions refuse more than 20.
